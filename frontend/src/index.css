@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- DARK (default): your palette. Values are "R G B" so Tailwind can add opacity. ---------- */
+:root {
+  color-scheme: dark;
+
+  --bg-primary: 13 3 6;        /* #0D0306 */
+  --bg-secondary: 19 7 11;     /* #13070B */
+  --bg-card: 25 11 16;         /* #190B10 */
+  --bg-elevated: 33 16 22;     /* #211016 */
+  --bg-input: 23 17 22;        /* #171116 */
+
+  --primary: 195 36 69;        /* #C32445 */
+  --primary-hover: 209 43 80;  /* #D12B50 */
+  --primary-active: 169 33 55; /* #A92137 */
+  --burgundy: 83 20 31;        /* #53141F */
+
+  --border: 91 24 40;          /* #5B1828 */
+  --border-subtle: 53 32 42;   /* #35202A */
+  --border-active: 169 33 55;  /* #A92137 */
+
+  --text-primary: 245 240 242; /* #F5F0F2 */
+  --text-secondary: 184 173 179; /* #B8ADB3 */
+  --text-muted: 129 117 125;   /* #81757D */
+
+  --success: 53 184 117;       /* #35B875 */
+  --error: 227 75 98;          /* #E34B62 */
+  --warning: 230 163 74;       /* #E6A34A */
+
+  /* Added: a lighter red for small TEXT/links on dark (the base red is too dim to read at small sizes) */
+  --accent-text: 232 80 108;   /* #E8506C */
+  --highlight: 255 59 92;      /* #FF3B5C: bright pop colour, ONLY for unread badges and live signals */
+  --bubble-out: 122 23 48;     /* #7A1730: my message bubbles */
+  --bubble-in: 33 16 22;       /* #211016: their message bubbles */
+  --tick-read: 125 211 252;    /* #7DD3FC: blue ticks on a bubble */
+
+  --shadow-red: 0 0 20px rgb(195 36 69 / 0.15);
+  --shadow-card: 0 8px 30px rgb(0 0 0 / 0.35);
+}
+
+/* ---------- LIGHT: warm rose-tinted white, same brand red ---------- */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-primary: 251 246 247;   /* #FBF6F7 */
+  --bg-secondary: 244 235 238; /* #F4EBEE */
+  --bg-card: 255 255 255;      /* #FFFFFF */
+  --bg-elevated: 247 238 241;  /* #F7EEF1 (hover / selected) */
+  --bg-input: 246 237 240;     /* #F6EDF0 */
+
+  --primary: 195 36 69;        /* same brand red */
+  --primary-hover: 175 29 58;  /* #AF1D3A (darker on hover in light mode) */
+  --primary-active: 150 24 49; /* #961831 */
+  --burgundy: 243 214 220;     /* #F3D6DC (soft tint) */
+
+  --border: 227 195 203;       /* #E3C3CB */
+  --border-subtle: 238 221 225;/* #EEDDE1 */
+  --border-active: 195 36 69;
+
+  --text-primary: 30 15 20;    /* #1E0F14 */
+  --text-secondary: 91 72 79;  /* #5B484F */
+  --text-muted: 122 104 112;   /* #7A6870 */
+
+  --success: 30 158 94;        /* #1E9E5E */
+  --error: 201 42 69;          /* #C92A45 */
+  --warning: 184 115 15;       /* #B8730F */
+
+  --accent-text: 176 30 60;    /* #B01E3C */
+  --highlight: 225 29 72;      /* #E11D48 */
+  --bubble-out: 195 36 69;
+  --bubble-in: 255 255 255;
+  --tick-read: 125 211 252;
+
+  --shadow-red: 0 4px 16px rgb(195 36 69 / 0.25);
+  --shadow-card: 0 8px 30px rgb(60 20 30 / 0.10);
+}
+
+html, body, #root { height: 100%; }
+body {
+  @apply bg-usmo-bg text-usmo-text font-sans antialiased;
+}
+
+/* Chat wallpaper: a faint tile of little doodles (stars, hearts, bubbles...). */
+.chat-wallpaper {
+  background-color: rgb(var(--bg-primary));
+  background-size: 160px 160px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160' fill='none' stroke='white' stroke-opacity='0.045' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='22' cy='24' r='7'/%3E%3Cpath d='M78 16l4.5 9 10 1.4-7.2 7 1.7 10-9-4.7-9 4.7 1.7-10-7.2-7 10-1.4z'/%3E%3Cpath d='M126 28c-7-11-21-3-14 7l14 13 14-13c7-10-7-18-14-7z'/%3E%3Cpath d='M22 92h26a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H38l-9 8v-8h-7a6 6 0 0 1-6-6V98a6 6 0 0 1 6-6z'/%3E%3Cpath d='M92 100h20M102 90v20'/%3E%3Ccircle cx='132' cy='128' r='11'/%3E%3Cpath d='M62 140q9-13 18 0t18 0'/%3E%3C/svg%3E");
+}
+:root[data-theme="light"] .chat-wallpaper {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160' fill='none' stroke='rgb(120,20,40)' stroke-opacity='0.08' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='22' cy='24' r='7'/%3E%3Cpath d='M78 16l4.5 9 10 1.4-7.2 7 1.7 10-9-4.7-9 4.7 1.7-10-7.2-7 10-1.4z'/%3E%3Cpath d='M126 28c-7-11-21-3-14 7l14 13 14-13c7-10-7-18-14-7z'/%3E%3Cpath d='M22 92h26a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H38l-9 8v-8h-7a6 6 0 0 1-6-6V98a6 6 0 0 1 6-6z'/%3E%3Cpath d='M92 100h20M102 90v20'/%3E%3Ccircle cx='132' cy='128' r='11'/%3E%3Cpath d='M62 140q9-13 18 0t18 0'/%3E%3C/svg%3E");
+}

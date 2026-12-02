@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#0D0306" />
+    <link rel="icon" href="/usmo-logo.png" />
+    <title>Bacbok</title>
+    <!-- Sets the saved theme BEFORE the page paints, so light-mode users never see a dark flash. -->
+    <script>
+      try {
+        var c = localStorage.getItem("usmo_theme") || "dark";
+        var t = c === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : c;
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
